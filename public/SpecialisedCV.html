@@ -688,7 +688,7 @@
         .density-compact {
             --cv-item-gap: 2.2px;
             --cv-line-height: 1.25;
-            font-size: 8.5pt !important;
+            font-size: var(--cv-font-size) !important;
         }
 
         .density-compact h2 {
@@ -702,8 +702,8 @@
         }
 
         .density-compact li {
-            margin-bottom: 1px !important;
-            line-height: 1.23 !important;
+            margin-bottom: 0 !important;
+            line-height: 1.26 !important;
         }
 
         .density-spacious {
@@ -810,12 +810,17 @@
 
         .title {
             font-weight: bold;
-            font-size: 8.8pt;
+            font-size: var(--cv-font-size) !important;
             display: flex;
             justify-content: space-between;
             align-items: baseline;
             color: #111111 !important;
             line-height: var(--cv-line-height);
+        }
+
+        .title span:not([data-custom-size="true"]),
+        .title a:not([data-custom-size="true"]) {
+            font-size: var(--cv-font-size) !important;
         }
 
         .title span:first-child {
@@ -826,13 +831,13 @@
             font-weight: bold;
             white-space: nowrap;
             margin-left: 8px;
-            font-size: 8.8pt;
+            font-size: var(--cv-font-size) !important;
             color: #111111 !important;
         }
 
         .subtitle {
             font-style: normal;
-            font-size: 8.5pt;
+            font-size: var(--cv-font-size) !important;
             color: #333333 !important;
             margin-bottom: 1.5px;
             line-height: var(--cv-line-height);
@@ -841,12 +846,13 @@
             align-items: baseline;
         }
 
-        .subtitle span {
+        .subtitle span:not([data-custom-size="true"]) {
             color: #333333 !important;
+            font-size: var(--cv-font-size) !important;
         }
 
         #summary-container {
-            font-size: 8.8pt;
+            font-size: var(--cv-font-size) !important;
             line-height: 1.34;
             color: #111111 !important;
             margin-bottom: 4px;
@@ -859,11 +865,39 @@
         }
 
         li {
-            font-size: 8.5pt;
+            font-size: var(--cv-font-size) !important;
             line-height: var(--cv-line-height);
             color: #111111 !important;
-            margin-bottom: 1.5px;
+            margin-bottom: 0 !important;
             position: relative;
+        }
+
+        #resume-content ul li span:not([data-custom-size="true"]),
+        #resume-content ul li b:not([data-custom-size="true"]),
+        #resume-content ul li strong:not([data-custom-size="true"]),
+        #resume-content ul li a:not([data-custom-size="true"]),
+        .page-sheet-extra ul li span:not([data-custom-size="true"]),
+        .page-sheet-extra ul li b:not([data-custom-size="true"]),
+        .page-sheet-extra ul li strong:not([data-custom-size="true"]),
+        .page-sheet-extra ul li a:not([data-custom-size="true"]) {
+            font-size: var(--cv-font-size) !important;
+        }
+
+        #resume-content ul li span,
+        #resume-content ul li b,
+        #resume-content ul li strong,
+        #resume-content ul li a,
+        #resume-content ul li p,
+        #resume-content ul li div,
+        .page-sheet-extra ul li span,
+        .page-sheet-extra ul li b,
+        .page-sheet-extra ul li strong,
+        .page-sheet-extra ul li a,
+        .page-sheet-extra ul li p,
+        .page-sheet-extra ul li div {
+            line-height: inherit !important;
+            margin-top: 0 !important;
+            margin-bottom: 0 !important;
         }
 
         li span {
@@ -901,7 +935,7 @@
         }
 
         #certificates-container .title {
-            font-size: 8.8pt;
+            font-size: var(--cv-font-size) !important;
             line-height: 1.28;
             display: flex;
             justify-content: space-between;
@@ -912,11 +946,12 @@
 
         #certificates-container .title span {
             color: #111111 !important;
+            font-size: var(--cv-font-size) !important;
         }
 
         #certificates-container .cert-subtitle {
             font-style: normal;
-            font-size: 8.4pt;
+            font-size: var(--cv-font-size) !important;
             color: #333333 !important;
             display: block;
             margin-top: 1px;
@@ -924,8 +959,10 @@
             line-height: 1.25;
         }
 
-        #certificates-container .cert-subtitle span {
+        #certificates-container .cert-subtitle span,
+        #certificates-container .cert-subtitle a {
             color: #333333 !important;
+            font-size: var(--cv-font-size) !important;
         }
 
         /* Technical Skills Section */
@@ -934,10 +971,11 @@
             flex-direction: column;
             gap: 2px;
             margin-bottom: 2.5px;
+            font-size: var(--cv-font-size) !important;
         }
 
         .skills-row {
-            font-size: 8.6pt;
+            font-size: var(--cv-font-size) !important;
             line-height: 1.28;
             color: #111111 !important;
             padding: 1.5px 0;
@@ -1376,8 +1414,10 @@
 
             /* Crisp, professional executive resume typography utilizing the full page */
             body.print-mode-single #resume-content,
-            body:not(.print-mode-multi) #resume-content {
-                font-size: 8.8pt !important;
+            body:not(.print-mode-multi) #resume-content,
+            body.print-mode-multi #resume-content,
+            body.print-mode-multi .page-sheet-extra {
+                font-size: var(--cv-font-size) !important;
                 line-height: 1.28 !important;
                 color: #111111 !important;
                 width: 100% !important;
@@ -1402,7 +1442,7 @@
 
             body.print-mode-single #resume-content .contact,
             body:not(.print-mode-multi) #resume-content .contact {
-                font-size: 8.8pt !important;
+                font-size: var(--cv-font-size) !important;
                 color: #333333 !important;
                 text-align: center !important;
             }
@@ -1440,8 +1480,10 @@
             }
 
             body.print-mode-single #resume-content #summary-container,
-            body:not(.print-mode-multi) #resume-content #summary-container {
-                font-size: 8.6pt !important;
+            body:not(.print-mode-multi) #resume-content #summary-container,
+            body.print-mode-multi #resume-content #summary-container,
+            body.print-mode-multi .page-sheet-extra #summary-container {
+                font-size: var(--cv-font-size) !important;
                 line-height: 1.28 !important;
                 color: #111111 !important;
                 margin-bottom: 3px !important;
@@ -1453,8 +1495,10 @@
             }
 
             body.print-mode-single #resume-content .title,
-            body:not(.print-mode-multi) #resume-content .title {
-                font-size: 9pt !important;
+            body:not(.print-mode-multi) #resume-content .title,
+            body.print-mode-multi #resume-content .title,
+            body.print-mode-multi .page-sheet-extra .title {
+                font-size: var(--cv-font-size) !important;
                 font-weight: bold !important;
                 display: flex !important;
                 justify-content: space-between !important;
@@ -1463,35 +1507,74 @@
                 color: #111111 !important;
             }
 
-            body.print-mode-single #resume-content .title span,
-            body:not(.print-mode-multi) #resume-content .title span {
+            body.print-mode-single #resume-content .title span:not([data-custom-size="true"]),
+            body:not(.print-mode-multi) #resume-content .title span:not([data-custom-size="true"]),
+            body.print-mode-single #resume-content .title a:not([data-custom-size="true"]),
+            body:not(.print-mode-multi) #resume-content .title a:not([data-custom-size="true"]),
+            body.print-mode-multi #resume-content .title span:not([data-custom-size="true"]),
+            body.print-mode-multi .page-sheet-extra .title span:not([data-custom-size="true"]) {
                 color: #111111 !important;
+                font-size: var(--cv-font-size) !important;
+            }
+
+            body.print-mode-single #resume-content .title a:not([data-custom-size="true"]),
+            body:not(.print-mode-multi) #resume-content .title a:not([data-custom-size="true"]) {
+                color: #0066cc !important;
             }
 
             body.print-mode-single #resume-content .subtitle,
-            body:not(.print-mode-multi) #resume-content .subtitle {
-                font-size: 8.5pt !important;
+            body:not(.print-mode-multi) #resume-content .subtitle,
+            body.print-mode-multi #resume-content .subtitle,
+            body.print-mode-multi .page-sheet-extra .subtitle {
+                font-size: var(--cv-font-size) !important;
                 color: #333333 !important;
                 margin-bottom: 1px !important;
             }
 
-            body.print-mode-single #resume-content .subtitle span,
-            body:not(.print-mode-multi) #resume-content .subtitle span {
+            body.print-mode-single #resume-content .subtitle span:not([data-custom-size="true"]),
+            body:not(.print-mode-multi) #resume-content .subtitle span:not([data-custom-size="true"]),
+            body.print-mode-multi #resume-content .subtitle span:not([data-custom-size="true"]),
+            body.print-mode-multi .page-sheet-extra .subtitle span:not([data-custom-size="true"]) {
                 color: #333333 !important;
+                font-size: var(--cv-font-size) !important;
             }
 
             body.print-mode-single #resume-content ul,
-            body:not(.print-mode-multi) #resume-content ul {
+            body:not(.print-mode-multi) #resume-content ul,
+            body.print-mode-multi #resume-content ul,
+            body.print-mode-multi .page-sheet-extra ul {
                 margin: 1.5px 0 0 16px !important;
                 padding-left: 0 !important;
             }
 
             body.print-mode-single #resume-content li,
-            body:not(.print-mode-multi) #resume-content li {
-                margin-bottom: 1.5px !important;
-                line-height: 1.28 !important;
-                font-size: 8.7pt !important;
+            body:not(.print-mode-multi) #resume-content li,
+            body.print-mode-multi #resume-content li,
+            body.print-mode-multi .page-sheet-extra li {
+                margin-bottom: 0 !important;
+                padding-top: 0 !important;
+                padding-bottom: 0 !important;
+                line-height: 1.30 !important;
+                font-size: var(--cv-font-size) !important;
                 color: #111111 !important;
+            }
+
+            #resume-content li *,
+            .page-sheet-extra li * {
+                line-height: inherit !important;
+                margin-top: 0 !important;
+                margin-bottom: 0 !important;
+            }
+
+            #resume-content li span:not([data-custom-size="true"]),
+            #resume-content li b:not([data-custom-size="true"]),
+            #resume-content li strong:not([data-custom-size="true"]),
+            #resume-content li a:not([data-custom-size="true"]),
+            .page-sheet-extra li span:not([data-custom-size="true"]),
+            .page-sheet-extra li b:not([data-custom-size="true"]),
+            .page-sheet-extra li strong:not([data-custom-size="true"]),
+            .page-sheet-extra li a:not([data-custom-size="true"]) {
+                font-size: var(--cv-font-size) !important;
             }
 
             body.print-mode-single #resume-content li span,
@@ -1525,7 +1608,7 @@
 
             body.print-mode-single #resume-content #certificates-container .title,
             body:not(.print-mode-multi) #resume-content #certificates-container .title {
-                font-size: 8.8pt !important;
+                font-size: var(--cv-font-size) !important;
                 display: flex !important;
                 justify-content: space-between !important;
                 align-items: center !important;
@@ -1536,30 +1619,39 @@
             body.print-mode-single #resume-content #certificates-container .title span,
             body:not(.print-mode-multi) #resume-content #certificates-container .title span {
                 color: #111111 !important;
+                font-size: var(--cv-font-size) !important;
             }
 
             body.print-mode-single #resume-content #certificates-container .cert-subtitle,
             body:not(.print-mode-multi) #resume-content #certificates-container .cert-subtitle {
-                font-size: 8.3pt !important;
+                font-size: var(--cv-font-size) !important;
                 color: #333333 !important;
             }
 
             body.print-mode-single #resume-content #certificates-container .cert-subtitle span,
-            body:not(.print-mode-multi) #resume-content #certificates-container .cert-subtitle span {
+            body:not(.print-mode-multi) #resume-content #certificates-container .cert-subtitle span,
+            body.print-mode-single #resume-content #certificates-container .cert-subtitle a,
+            body:not(.print-mode-multi) #resume-content #certificates-container .cert-subtitle a {
                 color: #333333 !important;
+                font-size: var(--cv-font-size) !important;
             }
 
             /* Technical Skills Section */
             body.print-mode-single #resume-content #skills-container,
-            body:not(.print-mode-multi) #resume-content #skills-container {
-                font-size: 8.7pt !important;
+            body:not(.print-mode-multi) #resume-content #skills-container,
+            body.print-mode-multi #resume-content #skills-container,
+            body.print-mode-multi .page-sheet-extra #skills-container {
+                font-size: var(--cv-font-size) !important;
                 line-height: 1.35 !important;
                 color: #111111 !important;
             }
 
             body.print-mode-single #resume-content #skills-container .skills-row,
-            body:not(.print-mode-multi) #resume-content #skills-container .skills-row {
+            body:not(.print-mode-multi) #resume-content #skills-container .skills-row,
+            body.print-mode-multi #resume-content #skills-container .skills-row,
+            body.print-mode-multi .page-sheet-extra #skills-container .skills-row {
                 color: #111111 !important;
+                font-size: var(--cv-font-size) !important;
                 margin-bottom: 1.5px !important;
             }
 
@@ -2620,27 +2712,31 @@
     </div>
 
     <!-- Link Editor Modal -->
-    <div id="link-editor-modal" class="modal-overlay">
+    <div id="link-editor-modal" class="modal-overlay" onclick="if(event.target === this) closeLinkEditorModal()">
         <div class="modal-card" style="width: 500px;">
             <div class="modal-header">
                 <h3><i class="fa-solid fa-link"></i> Link Options: Edit or Visit</h3>
                 <button class="modal-close-btn" onclick="closeLinkEditorModal()"><i class="fa-solid fa-xmark"></i></button>
             </div>
             <div class="modal-body">
+                <div id="link-context-badge" style="display: none; margin-bottom: 12px; padding: 6px 10px; border-radius: 6px; background: #eff6ff; border: 1px solid #bfdbfe; color: #1e40af; font-size: 12px; font-weight: 600;"></div>
                 <div class="form-group">
                     <label for="link-url-input">Target URL (href)</label>
-                    <input type="url" id="link-url-input" class="form-input" placeholder="https://linkedin.com/in/yourprofile" onkeydown="if(event.key === 'Enter') { event.preventDefault(); saveLinkChanges(); }">
+                    <input type="text" id="link-url-input" class="form-input" placeholder="https://github.com/username/repo" onkeydown="if(event.key === 'Enter') { event.preventDefault(); saveLinkChanges(); } else if(event.key === 'Escape') { closeLinkEditorModal(); }">
                 </div>
                 <div class="form-group" id="link-text-group">
                     <label for="link-text-input">Display Text</label>
-                    <input type="text" id="link-text-input" class="form-input" placeholder="Link text (e.g. LinkedIn)" onkeydown="if(event.key === 'Enter') { event.preventDefault(); saveLinkChanges(); }">
+                    <input type="text" id="link-text-input" class="form-input" placeholder="Link text (e.g. LinkedIn)" onkeydown="if(event.key === 'Enter') { event.preventDefault(); saveLinkChanges(); } else if(event.key === 'Escape') { closeLinkEditorModal(); }">
                 </div>
             </div>
             <div class="modal-footer" style="justify-content: space-between;">
-                <button id="visit-link-btn" class="btn-secondary" style="background: #e0f2fe; color: #0284c7; border: 1px solid #bae6fd; font-weight: bold;" onclick="visitActiveLink()"><i class="fa-solid fa-arrow-up-right-from-square"></i> Open Link</button>
                 <div style="display: flex; gap: 8px;">
-                    <button class="btn-secondary" onclick="closeLinkEditorModal()">Cancel</button>
-                    <button class="btn-primary" onclick="saveLinkChanges()"><i class="fa-solid fa-check"></i> Save Link</button>
+                    <button id="visit-link-btn" type="button" class="btn-secondary" style="background: #e0f2fe; color: #0284c7; border: 1px solid #bae6fd; font-weight: bold;" onclick="visitActiveLink()"><i class="fa-solid fa-arrow-up-right-from-square"></i> Open Link</button>
+                    <button id="remove-link-btn" type="button" class="btn-secondary" style="background: #fef2f2; color: #dc2626; border: 1px solid #fecaca; font-weight: 600;" onclick="removeActiveLink()" title="Remove this link from CV"><i class="fa-solid fa-trash-can"></i> Remove</button>
+                </div>
+                <div style="display: flex; gap: 8px;">
+                    <button type="button" class="btn-secondary" onclick="closeLinkEditorModal()">Cancel</button>
+                    <button type="button" class="btn-primary" onclick="saveLinkChanges()"><i class="fa-solid fa-check"></i> Save Link</button>
                 </div>
             </div>
         </div>
@@ -2927,7 +3023,7 @@
                 newItem.className = 'item';
                 newItem.innerHTML = `
                     <div class="title" style="white-space: nowrap; display: flex; justify-content: space-between; align-items: center; font-size: 8.8pt;">
-                        <span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis;"><span contenteditable="true" style="font-weight:bold; font-size:8.8pt;">${title}</span> | <span contenteditable="true" style="font-weight:normal; font-size:8.8pt; color:#333;">${inst}</span></span>
+                        <span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis;"><span contenteditable="true" style="font-weight:bold; font-size:8.8pt;">${title}</span> | <span contenteditable="true" style="font-weight:normal; font-size:8.8pt; color:#333;">${inst}</span> | <a href="https://certificate-link.example.com" target="_blank" class="editable-link" title="View Training Certificate" style="font-size:8.8pt; color:var(--primary-color); text-decoration:none;"><i class="fa-solid fa-certificate"></i></a> | <a href="https://project.example.com" target="_blank" class="editable-link" title="View Live Project Prototype" style="font-size:8.8pt; color:var(--primary-color); text-decoration:none;"><i class="fa-solid fa-globe"></i></a></span>
                         <span style="white-space: nowrap; font-weight: bold; font-size:8.8pt; margin-left: 8px;" contenteditable="true">2025</span>
                         <span class="delete-btn no-export" title="Delete Training" onclick="removeItem(this.closest('.item'), 'Deleted Training')"><i class="fa-solid fa-trash-can"></i></span>
                     </div>
@@ -2937,6 +3033,7 @@
                 `;
                 trainContainer.insertBefore(newItem, trainContainer.firstChild);
                 updateTrainingBulletControls(newItem);
+                attachLinkClickListeners();
                 HistoryManager.pushState(`AI Generated Training: ${title}`);
             } else if (activeAITab === 'polish') {
                 document.execCommand('insertText', false, typeof res === 'string' ? res : JSON.stringify(res));
@@ -4007,11 +4104,11 @@
             const mainPage = document.getElementById('resume-content');
             if (!mainPage) return '';
 
-            normalizePipeSpacing(mainPage);
             unpaginateLiveA4Pages();
 
             const clone = mainPage.cloneNode(true);
             clone.querySelectorAll('.sheet-footer-tag').forEach(f => f.remove());
+            normalizePipeSpacing(clone);
             
             let htmlStr = clone.innerHTML;
             _paginationScheduled = false;
@@ -4270,10 +4367,18 @@
 
         function applyProFontSize(sizeStr) {
             const sel = window.getSelection();
-            if (!sel || sel.rangeCount === 0 || sel.isCollapsed) {
-                document.getElementById('resume-content').style.fontSize = sizeStr;
+            const resumeElem = document.getElementById('resume-content');
+            const isInsideResume = sel && sel.rangeCount > 0 && !sel.isCollapsed && resumeElem && resumeElem.contains(sel.anchorNode);
+
+            if (!isInsideResume) {
+                document.documentElement.style.setProperty('--cv-font-size', sizeStr);
+                if (resumeElem) resumeElem.style.fontSize = sizeStr;
+                try { localStorage.setItem('cv_theme_fontsize', sizeStr); } catch(e) {}
+                const select = document.getElementById('fontSizeSelect');
+                if (select) select.value = sizeStr;
                 HistoryManager.pushState(`Changed base font size to ${sizeStr}`);
                 paginateLiveA4Pages();
+                showToast(`Font size set to ${sizeStr} across all sections`, 'fa-solid fa-text-height', '#0066cc');
                 return;
             }
 
@@ -4281,6 +4386,7 @@
             const fonts = document.querySelectorAll('font[size="1"]');
             fonts.forEach(fontEl => {
                 fontEl.removeAttribute('size');
+                fontEl.setAttribute('data-custom-size', 'true');
                 fontEl.style.fontSize = sizeStr;
             });
 
@@ -4289,20 +4395,30 @@
         }
 
         function updateToolbarFontSizeOnSelection() {
+            const select = document.getElementById('fontSizeSelect');
+            if (!select) return;
+
             const sel = window.getSelection();
-            if (!sel || sel.rangeCount === 0) return;
+            const resumeElem = document.getElementById('resume-content');
+            if (!sel || sel.rangeCount === 0 || !resumeElem || !resumeElem.contains(sel.anchorNode)) {
+                const activeVar = getComputedStyle(document.documentElement).getPropertyValue('--cv-font-size').trim();
+                if (activeVar) select.value = activeVar;
+                return;
+            }
+
             const node = sel.anchorNode;
-            if (!node) return;
             const el = node.nodeType === 1 ? node : node.parentElement;
-            if (el) {
-                const fs = window.getComputedStyle(el).fontSize;
-                const select = document.getElementById('fontSizeSelect');
-                if (select) {
+            if (el && !el.closest('h1, h2')) {
+                const customEl = el.closest('[data-custom-size="true"]');
+                if (customEl) {
+                    const fs = window.getComputedStyle(customEl).fontSize;
                     const ptVal = Math.round(parseFloat(fs) * 0.75 * 10) / 10 + 'pt';
                     for (let opt of select.options) {
-                        if (opt.value === ptVal) { select.value = ptVal; break; }
+                        if (opt.value === ptVal) { select.value = ptVal; return; }
                     }
                 }
+                const activeVar = getComputedStyle(document.documentElement).getPropertyValue('--cv-font-size').trim();
+                if (activeVar) select.value = activeVar;
             }
         }
 
@@ -4813,21 +4929,29 @@
             container.querySelectorAll('a, .editable-link').forEach(el => {
                 el.style.color = '#0066cc';
             });
+            // Strip stray inline line-height / margins on list items so every section shares uniform line gap
+            container.querySelectorAll('ul, li, li span, li p, li div').forEach(el => {
+                if (el.style) {
+                    el.style.lineHeight = '';
+                    el.style.marginTop = '';
+                    el.style.marginBottom = '';
+                    el.style.paddingTop = '';
+                    el.style.paddingBottom = '';
+                }
+            });
+            // Strip legacy hardcoded font-size on section body elements so --cv-font-size applies uniformly
+            container.querySelectorAll('.title, .title span, .title a, .subtitle, .subtitle span, #summary-container, li, li span, .skills-row, #certificates-container .cert-subtitle, #certificates-container .cert-subtitle span').forEach(el => {
+                if (el.style && !el.hasAttribute('data-custom-size')) {
+                    el.style.fontSize = '';
+                }
+            });
             // Normalize pipe spacing across all title and header rows
             normalizePipeSpacing(container);
         }
 
         function normalizePipeSpacing(container) {
             if (!container) return;
-            // Clean up innerHTML of title spans and contact info to remove extra spaces, newlines, and &nbsp; around |
-            container.querySelectorAll('.title > span, .contact').forEach(sp => {
-                if (sp.innerHTML && sp.innerHTML.includes('|')) {
-                    sp.innerHTML = sp.innerHTML
-                        .replace(/(&nbsp;|\u00A0|\s)*\|(&nbsp;|\u00A0|\s)*/g, ' | ')
-                        .replace(/\s{2,}/g, ' ');
-                }
-            });
-            // Clean up DOM text nodes across the entire resume to guarantee exactly 1 space on each side of |
+            // Clean up DOM text nodes without rewriting innerHTML so child elements and handlers stay intact
             const walker = document.createTreeWalker(container, NodeFilter.SHOW_TEXT, null, false);
             let node;
             const textNodes = [];
@@ -4837,9 +4961,12 @@
                 }
             }
             textNodes.forEach(tn => {
-                tn.nodeValue = tn.nodeValue
+                const updated = tn.nodeValue
                     .replace(/[\s\u00A0]*\|[\s\u00A0]*/g, ' | ')
                     .replace(/ {2,}/g, ' ');
+                if (tn.nodeValue !== updated) {
+                    tn.nodeValue = updated;
+                }
             });
         }
 
@@ -5050,16 +5177,37 @@
 
         // ================= LINK CLICK & EDIT SYSTEM =================
         let activeLinkTarget = null;
+        let activeLinkOriginalHref = '';
+        let activeLinkDelegationBound = false;
+
+        function normalizeEditableUrl(rawUrl) {
+            const val = (rawUrl || '').trim();
+            if (!val) return '#';
+            if (/^(https?:\/\/|mailto:|tel:|#|\/)/i.test(val)) return val;
+            if (val.includes('@') && !val.includes('/')) return 'mailto:' + val;
+            return 'https://' + val;
+        }
+
+        function handleResumeLinkClick(e) {
+            if (document.body.classList.contains('in-preview-iframe')) return;
+            const link = e.target.closest('#resume-content a, .page a, .page-sheet-extra a');
+            if (!link) return;
+            // Ignore toolbar/action links outside CV pages
+            if (link.closest('#download-bar, .no-export')) return;
+
+            e.preventDefault();
+            e.stopPropagation();
+            activeLinkTarget = link;
+            openLinkEditorModal();
+        }
 
         function attachLinkClickListeners() {
-            const links = document.querySelectorAll('#resume-content a');
-            links.forEach(a => {
-                a.onclick = function(e) {
-                    e.preventDefault();
-                    e.stopPropagation();
-                    activeLinkTarget = this;
-                    openLinkEditorModal();
-                };
+            if (!activeLinkDelegationBound) {
+                document.addEventListener('click', handleResumeLinkClick, true);
+                activeLinkDelegationBound = true;
+            }
+            document.querySelectorAll('#resume-content a, .page-sheet-extra a').forEach(a => {
+                a.style.cursor = 'pointer';
             });
         }
 
@@ -5068,46 +5216,118 @@
             const urlInput = document.getElementById('link-url-input');
             const textInput = document.getElementById('link-text-input');
             const textGroup = document.getElementById('link-text-group');
+            const badge = document.getElementById('link-context-badge');
 
-            urlInput.value = activeLinkTarget.getAttribute('href') || '';
-            const isIconOnly = activeLinkTarget.querySelector('i') && !activeLinkTarget.innerText.trim();
+            const currentHref = activeLinkTarget.getAttribute('href') || '';
+            activeLinkOriginalHref = currentHref;
+            urlInput.value = currentHref;
+
+            const isIconOnly = Boolean(activeLinkTarget.querySelector('i') && !activeLinkTarget.innerText.trim());
+
+            if (badge) {
+                const iconEl = activeLinkTarget.querySelector('i');
+                let label = activeLinkTarget.getAttribute('title') || 'Resume Link';
+                if (iconEl) {
+                    if (iconEl.classList.contains('fa-github')) label = 'GitHub Repository Link';
+                    else if (iconEl.classList.contains('fa-globe')) {
+                        label = activeLinkTarget.closest('#training-container')
+                            ? 'Training Live Prototype / Project Link'
+                            : 'Live Web Application / Portfolio Link';
+                    }
+                    else if (iconEl.classList.contains('fa-certificate')) label = 'Training Certificate Link';
+                    else if (iconEl.classList.contains('fa-linkedin')) label = 'LinkedIn Profile Link';
+                }
+                badge.innerHTML = `<i class="fa-solid fa-circle-info"></i> Editing: ${label}`;
+                badge.style.display = 'block';
+            }
 
             if (isIconOnly) {
                 textGroup.style.display = 'none';
+                textInput.value = '';
             } else {
                 textGroup.style.display = 'block';
                 textInput.value = activeLinkTarget.innerText.trim();
             }
 
             document.getElementById('link-editor-modal').classList.add('active');
+            setTimeout(() => {
+                urlInput.focus();
+                urlInput.select();
+            }, 40);
         }
 
         function closeLinkEditorModal() {
             document.getElementById('link-editor-modal').classList.remove('active');
             activeLinkTarget = null;
+            activeLinkOriginalHref = '';
         }
 
         function saveLinkChanges() {
             if (!activeLinkTarget) return;
             const urlInput = document.getElementById('link-url-input');
             const textInput = document.getElementById('link-text-input');
+            const textGroup = document.getElementById('link-text-group');
 
-            activeLinkTarget.setAttribute('href', urlInput.value.trim() || '#');
-            if (document.getElementById('link-text-group').style.display !== 'none' && textInput.value.trim()) {
-                activeLinkTarget.innerText = textInput.value.trim();
+            const newHref = normalizeEditableUrl(urlInput.value);
+            activeLinkTarget.setAttribute('href', newHref);
+
+            if (textGroup.style.display !== 'none') {
+                const newText = textInput.value.trim();
+                const oldTextWasUrl = (newText === activeLinkOriginalHref);
+                if (oldTextWasUrl && newHref !== '#') {
+                    activeLinkTarget.innerText = newHref;
+                } else if (newText) {
+                    activeLinkTarget.innerText = newText;
+                }
             }
 
             HistoryManager.pushState('Edited link URL');
+            paginateLiveA4Pages();
+            updateSaveStatus('Unsaved changes...', '#f59e0b');
+            clearTimeout(autoSaveTimer);
+            autoSaveTimer = setTimeout(saveCVToDatabase, 800);
+            showToast('Link updated successfully!', 'fa-solid fa-link', '#0066cc');
+            closeLinkEditorModal();
+        }
+
+        function removeActiveLink() {
+            if (!activeLinkTarget) return;
+            const link = activeLinkTarget;
+            const parent = link.parentNode;
+
+            // Remove adjacent separator (" | ") cleanly if present in a header/title span
+            const prev = link.previousSibling;
+            const next = link.nextSibling;
+            if (prev && prev.nodeType === 3 && /^\s*\|\s*$/.test(prev.nodeValue)) {
+                prev.remove();
+            } else if (next && next.nodeType === 3 && /^\s*\|\s*$/.test(next.nodeValue)) {
+                next.remove();
+            } else if (prev && prev.nodeType === 3 && /\|\s*$/.test(prev.nodeValue)) {
+                prev.nodeValue = prev.nodeValue.replace(/\s*\|\s*$/, '');
+            } else if (next && next.nodeType === 3 && /^\s*\|/.test(next.nodeValue)) {
+                next.nodeValue = next.nodeValue.replace(/^\s*\|\s*/, '');
+            }
+
+            link.remove();
+            if (parent) normalizePipeSpacing(parent);
+
+            HistoryManager.pushState('Removed link from CV');
+            paginateLiveA4Pages();
+            updateSaveStatus('Unsaved changes...', '#f59e0b');
+            clearTimeout(autoSaveTimer);
+            autoSaveTimer = setTimeout(saveCVToDatabase, 800);
+            showToast('Link removed.', 'fa-solid fa-trash-can', '#ef4444');
             closeLinkEditorModal();
         }
 
         function visitActiveLink() {
-            if (!activeLinkTarget) return;
-            const href = activeLinkTarget.getAttribute('href');
+            const urlInput = document.getElementById('link-url-input');
+            const rawVal = (urlInput && urlInput.value.trim()) || (activeLinkTarget && activeLinkTarget.getAttribute('href')) || '';
+            const href = normalizeEditableUrl(rawVal);
             if (href && href !== '#') {
-                window.open(href, '_blank');
+                window.open(href, '_blank', 'noopener,noreferrer');
             } else {
-                alert('No valid URL specified yet.');
+                showToast('No valid URL specified yet.', 'fa-solid fa-triangle-exclamation', '#f59e0b');
             }
         }
 
@@ -5207,6 +5427,24 @@
                     prepareCVForPrinting();
                 }
             });
+
+            // Restore saved typography & theme preferences
+            try {
+                const savedFontSize = localStorage.getItem('cv_theme_fontsize');
+                if (savedFontSize) {
+                    document.documentElement.style.setProperty('--cv-font-size', savedFontSize);
+                    const select = document.getElementById('fontSizeSelect');
+                    if (select) select.value = savedFontSize;
+                }
+                const savedColor = localStorage.getItem('cv_theme_color');
+                if (savedColor) {
+                    document.documentElement.style.setProperty('--primary-color', savedColor);
+                }
+                const savedFont = localStorage.getItem('cv_theme_font');
+                if (savedFont) {
+                    document.documentElement.style.setProperty('--cv-font', savedFont);
+                }
+            } catch(e) {}
 
             normalizePipeSpacing(document.getElementById('resume-content'));
             initCloudCV();
